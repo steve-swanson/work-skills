@@ -283,8 +283,10 @@ Read [orchestration.md](references/orchestration.md) and
 6. Right after each task merges and passes its checks, remove that task's
    clean, fully merged worktree **and** its local branch. Check for uncommitted,
    untracked, and ignored files first (see cleanup.md). Then prove both are
-   gone: path, Git registration, branch, and managed attachment. Use the host's
-   own removal tool for managed worktrees. Keep useful files and unrelated work.
+   gone: path, Git registration, and branch. Prefer an available host removal
+   operation; otherwise use direct Git, including for app-managed worktrees,
+   following cleanup.md. Report retained/unverified host records separately;
+   they alone do not block verified local cleanup. Keep useful files and unrelated work.
 7. The coordinator cleans up its children, including abandoned helpers.
    Helpers report every checkout they create. They never push task branches or
    remove another helper's worktree.

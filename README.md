@@ -70,6 +70,12 @@ npx skills update
   notifications. A helper cannot itself resume an agent; unsupported hosts report
   the limitation. Use a native watcher only when support for that provider/event is confirmed.
 
+Worktree cleanup in execute-work, review-work, and watch-pr uses available host
+tools or direct Git, including for app-managed worktrees when no cleanup API is
+available. It verifies ownership, preserved artifacts, integration/merge evidence,
+and actual removal of both the checkout and local branch. Retained host records
+are reported separately; an archived chat is not proof of cleanup.
+
 ## Optional: model routing with Jev
 
 [model-routing](skills/model-routing/SKILL.md) supplies one routing implementation
@@ -307,8 +313,8 @@ standalone router and record the result without rewriting its pinned files.
 ```text
 skills/
   plan-work/      SKILL.md
-  execute-work/   SKILL.md
-  review-work/    SKILL.md, references/, assets/runtime/, scripts/, tests/
+  execute-work/   SKILL.md, evals/, tests/
+  review-work/    SKILL.md, references/, assets/runtime/, scripts/, tests/, evals/
   review-loop/    SKILL.md, references/, evals/
   watch-pr/       SKILL.md, references/, lib/providers/, scripts/, tests/
   model-routing/  SKILL.md, references/, lib/, scripts/, tests/, evals/
@@ -317,7 +323,7 @@ skills/
 Tests use Node's built-in test runner:
 
 ```bash
-node --test skills/model-routing/tests/*.test.mjs skills/review-work/tests/*.test.mjs skills/watch-pr/tests/*.test.mjs
+node --test skills/execute-work/tests/*.test.mjs skills/model-routing/tests/*.test.mjs skills/review-work/tests/*.test.mjs skills/watch-pr/tests/*.test.mjs
 ```
 
 ## License

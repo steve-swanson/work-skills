@@ -162,7 +162,10 @@ baseline audit.
 - At PR handoff, the coordinator must be the only run-owned worktree and branch
   left.
 - A removal request or an agent's "done" report does not prove cleanup. Check
-  Git, the filesystem, local refs, and managed attachments.
+  Git, the filesystem, local refs, and accessible host records. Prefer an
+  available host cleanup operation; otherwise use direct Git for plain and
+  managed worktrees. Report retained/unverified host records separately from
+  verified local cleanup; missing management tools alone are not a blocker.
 - If one item is blocked, keep cleaning other eligible items. Report the exact
   identity of each kept item.
 

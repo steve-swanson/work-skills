@@ -160,10 +160,35 @@ dirty/untracked/valuable ignored files, or an unavailable machine block cleanup.
 
 Stop writers; check the exact path, branch, local SHA against the recorded merged
 PR head, and the provider's confirmed merge. Inspect tracked, untracked, and ignored
-files. Preserve valuable artifacts. Use the host's management API for managed
-worktrees; for plain Git, use `git worktree remove <exact-path>` then
-`git branch -d <exact-branch>`. Verify path, Git registration, branch, and any
-managed attachment are gone. Never infer ownership from a name prefix.
+files. Git can remove ignored files without warning: inspect and preserve them
+before any removal call. Verify the execution host and repository/shared
+Git directory. Use available host tools, APIs, CLIs, Git, and filesystem tools
+within scope and explicit host restrictions. Prefer a supported host cleanup
+operation when available; otherwise use `git worktree remove <exact-path>` for
+both plain and app-managed worktrees, from a surviving checkout outside the
+target, then `git branch -d <exact-branch>`. Select by actual capability, not
+provider/app name; missing management tools alone do not block cleanup.
+
+Inspect host results and finish any local cleanup left behind. Diagnose locks,
+active writers, and generated files; stop only known run-owned processes and
+remove only identified disposable files by exact path, then retry. On Windows
+verify resolved absolute deletion targets first. Never switch/detach the user's
+active checkout, edit app databases or Git internals, force-remove a worktree,
+or discard unknown files. Never infer ownership from a name prefix.
+
+If `branch -d` refuses despite freshly proven ancestry of the recorded merged
+head in the fetched target, recheck the exact valid local branch name, run
+ownership, unchanged expected tip, and absence from every registered worktree.
+Then compare-and-delete only that ref with
+`git update-ref -d refs/heads/<exact-branch> <expected-merged-head-sha>`.
+A moved ref fails: investigate rather than substituting a new SHA to retry.
+
+Verify path, Git registration, and local branch are gone. Reconcile accessible
+host records through supported tools, without deleting/archiving conversations
+merely to remove a checkout. Report **local cleanup verified; host record retained**
+(or **host record unverified**) separately when appropriate; this alone does
+not block workflow completion. Report actual worktrees removed and branches
+deleted separately from host archives. An archive is not proof of local removal.
 
 For squash/rebase merges where ancestry does not permit `branch -d`, retain and
 report the branch unless the caller supplies its already-authorized guarded

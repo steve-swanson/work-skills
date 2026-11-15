@@ -158,21 +158,32 @@ the result against the whole plan. Fix integration regressions before completion
 Cleanup is part of the deliverable, not a suggestion for the user to perform
 later. Invocation already authorizes removal of this run's clean, fully
 integrated task/helper worktrees and branches; do not ask again for those removals.
+Use available host tools, APIs, CLIs, Git, and filesystem tools as needed within
+that scope and explicit host restrictions. Select by actual capability, not the
+model provider or app name. A missing management tool alone is not a blocker.
 
-1. Stop the owning agent and any background process writing into the checkout.
+1. Verify the execution host, repository/shared Git directory, exact path, branch,
+   recorded tip, and run ownership. Stop the owning agent and any background
+   process writing into the checkout.
    Record the branch's final commit **after rebasing**, verify it is an ancestor
    of the current coordinating tip, and inspect tracked, untracked, and ignored
-   files. For a helper with no commits, verify its tip is already contained too.
+   files. Git can remove ignored files without warning, so inspect and preserve
+   them before any removal call. For a helper with no commits, verify its tip
+   is already contained too.
    Account for unfinished work with the owner: integrate required changes and
    preserve valuable local artifacts in a retained location before proceeding.
    Disposable run-generated caches or logs can be removed by exact path; they
    are not a reason to leave an otherwise finished checkout indefinitely.
-2. For a plain Git worktree, execute these operations using recorded exact paths
-   and names, checking each result before continuing:
+2. Prefer a supported host cleanup operation when available; otherwise use Git
+   for both plain and app-managed worktrees. Resolve exact identities from the
+   run inventory and available host records. Run removal from a surviving
+   checkout outside the target, using recorded exact paths and names and
+   checking each result before continuing:
 
    ```bash
    git -C "$work_path" merge-base --is-ancestor "$task_tip" "$work_branch"
    git -C "$task_path" status --porcelain --untracked-files=all
+   git -C "$task_path" ls-files --others --ignored --exclude-standard
    git -C "$work_path" worktree remove "$task_path"
    git -C "$work_path" branch -d "$task_branch"
    ```
@@ -180,18 +191,32 @@ integrated task/helper worktrees and branches; do not ask again for those remova
    A worktree removal does not delete its branch. Both operations are required.
    Delete run-owned branches that have no remaining worktree as well. Never use
    force removal, `git branch -D`, broad directory deletion, or discard unknown
-   edits. Diagnose failed commands and fix ordinary cleanup issues within scope
-   rather than silently skipping them.
-3. For an app-managed worktree, use its management API instead of deleting the
-   directory directly. In Codex, use `list_artifacts` to resolve the exact owned
-   worktree identity, then `archive_worktree`; inspect the result and re-list to
-   confirm it is no longer active. Delete its run-owned local branch afterward
-   with `git branch -d` when it remains. An archive snapshot or app attachment
-   does not substitute for checking both Git registration and branch removal.
+   edits. Diagnose locks, active processes, and generated files. Stop only known
+   run-owned writers; remove identified disposable files by exact path, then
+   retry. On Windows, verify resolved absolute deletion targets first. Do not
+   edit app databases or Git internals to bypass a failure, or switch/detach the
+   user's active checkout to make removal work.
+3. Inspect host-operation results: an archive or removal may leave the worktree
+   or branch behind. Finish remaining Git cleanup. If `branch -d` refuses despite
+   proven integration (for example, its upstream is behind), recheck the exact
+   valid local branch name, run ownership, expected tip, and absence from every
+   registered worktree. Require a fresh ancestry check against the coordinating
+   tip, then compare-and-delete only that ref:
+
+   ```sh
+   git -C "$work_path" update-ref -d "refs/heads/$task_branch" "$task_tip"
+   ```
+
+   A moved ref fails this guard. Investigate; never substitute a new SHA merely
+   to retry. This is not permission to delete unmerged work.
 4. Mark an inventory entry cleaned only after verifying that its exact path is
    absent, it is no longer registered by `git worktree list --porcelain`, its
-   branch is absent from local refs, and any managed attachment is no longer
-   active. Inspect other checkouts if Git says the branch is still checked out.
+   branch is absent from local refs. Reconcile accessible host records through
+   supported tools; do not delete/archive a conversation merely to remove a
+   checkout. If a host record remains or cannot be inspected after all three
+   local checks pass, report **local cleanup verified; host record retained**
+   (or **host record unverified**) separately. A stale/unavailable record alone
+   does not mean the worktree remains or block workflow completion.
    Do not treat a successful removal request or an agent's report as proof.
 5. Immediately before the final response, after PR creation or any late review
    work, repeat the Git branch/worktree and managed-attachment inventories.
@@ -205,7 +230,8 @@ integrated task/helper worktrees and branches; do not ask again for those remova
 If cleanup cannot safely finish, continue cleaning other eligible entries and
 report **cleanup blocked**, with each retained branch/path, the exact failed
 operation or valuable/unmerged work, and the smallest action needed to resolve
-it. Do not report the overall workflow as complete while run-owned temporary
+it. Respect explicit host restrictions; tool fallback does not override them.
+Do not report the overall workflow as complete while run-owned temporary
 branches/worktrees remain. Keep working on routine cleanup rather than ending
 at a successful merge, passing tests, or PR creation.
 
@@ -283,8 +309,9 @@ why PR creation is blocked or explicitly skipped, then include:
   as performed or suggested; if the app or database was unavailable, state the
   exact blocker and the smallest setup needed to run it. Database inspection is
   read-only unless the approved work explicitly authorizes test-data mutation.
-- **Cleanup and blockers:** verified counts of temporary worktrees removed or
-  archived and local branches deleted; the final audit's remaining run-owned
+- **Cleanup and blockers:** verified counts of temporary worktrees actually removed
+  and local branches deleted, plus host archives/retained or unverified records
+  separately; the final audit's remaining run-owned
   branch/worktree (normally only the coordinator). List every blocked temporary
   branch/path and its exact reason; include any incomplete push or PR step.
 

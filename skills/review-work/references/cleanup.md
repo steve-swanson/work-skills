@@ -34,13 +34,25 @@ reset.
 
 After each successful merge and its checks:
 
-1. Stop the owning writer or process. Record the post-rebase tip and prove it is
+Cleanup may use available host tools, APIs, CLIs, Git, and filesystem tools.
+Choose by actual capability, not model provider or app name. Prefer a supported
+host cleanup operation, but if none is available, use direct Git cleanup for
+plain and app-managed worktrees alike. A missing management tool alone is not a
+blocker. Respect explicit host restrictions; do not edit app databases or Git
+internals, or delete/archive a conversation to remove a checkout.
+
+1. Verify the execution host, repository/shared Git directory, exact path, branch,
+   recorded tip, and run ownership. Stop the owning writer or process.
+   Record the post-rebase tip and prove it is
    an ancestor of the coordinator's current tip. Inspect tracked, untracked, and
-   ignored files; a clean `status` alone omits ignored files. Import valuable
-   artifacts into the review's artifacts folder. Account for an abandoned
+   ignored files; a clean `status` alone omits ignored files, which Git can remove
+   without warning. Inspect and preserve them before any removal call. Import
+   valuable artifacts into the review's artifacts folder. Account for an abandoned
    helper's work before removing it. Unchanged tips need the ancestry check too.
-2. Remove a plain Git worktree by its recorded exact path, then delete its exact
-   local branch. Removing only the worktree leaves the branch behind:
+2. Use the available host operation or remove the worktree with Git by its
+   recorded exact path, from a surviving checkout outside the target. Then
+   delete its exact local branch. Removing only the worktree leaves the branch
+   behind:
 
    ```sh
    git -C "$work_path" merge-base --is-ancestor "$task_tip" "$work_branch"
@@ -53,18 +65,29 @@ After each successful merge and its checks:
    Check each result before continuing. When needed, remove known throwaway
    caches this run made, by exact path. Keep unknown files. Never force-remove a
    worktree, use `branch -D`, reset or stash unrelated work, or delete broadly.
-   Also delete fully merged run-owned branches with no worktree left.
-3. For managed worktrees, save any artifacts, then use the host's management
-   API. Resolve the exact attachment identity and verify the removal or archive
-   result it returns. Then, if the exact local branch remains, delete it with
-   `branch -d` from another checkout. In Codex, use its artifact and worktree
-   tools. In T3, check what managed cleanup it offers. An archived chat or
-   snapshot does not prove Git refs and worktree registration are gone. If the
-   manager cannot remove it safely, keep the worktree and report the exact
-   missing capability.
+   Diagnose locks and active processes; stop only known run-owned writers and
+   retry. On Windows verify resolved absolute deletion targets first. Never
+   switch or detach the user's active checkout to make removal work. Also delete
+   fully merged run-owned branches with no worktree left.
+3. Inspect host results and finish any worktree/branch cleanup left behind.
+   If `branch -d` refuses despite proven integration (such as a behind upstream),
+   freshly validate the exact local branch name, run ownership, unchanged expected
+   tip, absence from all registered worktrees, and ancestry in the coordinator.
+   Then compare-and-delete that exact ref:
+
+   ```sh
+   git -C "$work_path" update-ref -d "refs/heads/$task_branch" "$task_tip"
+   ```
+
+   A changed tip must fail; investigate rather than retrying with a new SHA.
+   This exception never substitutes for proof that task work is integrated.
 4. Verify the exact path, its Git worktree registration, and its local branch
-   are gone, and its managed attachment is inactive. Only then record `cleaned`.
-   Investigate a branch still checked out elsewhere.
+   are gone. Only then record local cleanup as verified. Reconcile accessible
+   host records with supported tools. If a record remains or cannot be inspected,
+   report **local cleanup verified; host record retained** (or **host record
+   unverified**) separately; this alone does not block workflow completion.
+   An archive snapshot is not proof of local removal. Investigate a branch still
+   checked out elsewhere.
 
 ## Final audit
 
@@ -74,8 +97,9 @@ run-owned inventory. The coordinator must be the only run-owned branch and
 worktree left. When safe, run this audit on local-only, blocked, failed, or
 interrupted runs too. Keep cleaning eligible items when another is blocked.
 
-Report verified counts of removed or archived task worktrees and deleted local
-branches, plus the kept coordinator's identity. List each blocked temporary
+Report verified counts of actually removed task worktrees and deleted local
+branches, host archives/retained or unverified records separately, and the kept
+coordinator's identity. List each blocked temporary
 branch or path, its failed operation or valuable or unmerged work, and the
 smallest fix. Passing tests, a fast-forward merge, PR creation, or a successful
 removal request do not replace cleanup. Do not call the workflow complete while
@@ -144,19 +168,24 @@ Never claim automatic monitoring or leave an agent waiting silently.
    authoritative merge commit. Require that the exact local coordinator ref
    still equals the merged head commit. Any of these blocks cleanup: newer
    commits; dirty tracked, untracked, or ignored files of value; active writers;
-   other checkouts of the branch; an unknown attachment; a failed fetch; an
+   other checkouts of the branch; uncertain worktree ownership; a failed fetch; an
    offline host. If so, keep the coordinator and record the exact reason. Leave
    the main or user checkout alone.
 3. With writers stopped and artifacts saved, remove the coordinator worktree
-   through its managed API (plain `git worktree remove` only for plain Git
-   worktrees). Run it from a remaining checkout outside that worktree. Never
+   using an available supported host operation or direct `git worktree remove`,
+   following the tool selection and failure handling above for either kind of
+   worktree. Run it from a remaining checkout outside that worktree. Never
    detach, switch, or delete the user's active checkout to make removal work.
-   Verify the path, Git registration, and managed attachment are gone. Reread
-   local refs and the worktree list before deleting the branch.
+   Verify the path and Git registration are gone; reconcile/report host records
+   separately as above. Reread local refs and the worktree list before deleting
+   the branch.
 4. For a normal merge whose target contains the original head, run
-   `git branch -d <exact-branch>` and inspect the result. After a provider squash
-   or rebase merge, the target can rightly lack the original head, so
-   `branch -d` may refuse despite a confirmed merge. Only after all checks above
+   `git branch -d <exact-branch>` and inspect the result. If it refuses despite
+   freshly proven target ancestry, use the guarded compare-and-delete below
+   after the same ownership, expected-tip, and no-other-checkout checks.
+   After a provider squash or rebase merge, the target can rightly lack the
+   original head, so `branch -d` may refuse despite a confirmed merge.
+   Only after all checks above
    and fresh, immutable merged-head evidence, compare-and-delete this run-owned
    ref with the **expected merged head SHA**:
 
@@ -165,13 +194,15 @@ Never claim automatic monitoring or leave an agent waiting silently.
    ```
 
    Validate the exact branch and ref name first. The command rejects a ref that
-   moved since you checked. This is a narrow post-merge exception. It is not
-   task cleanup, and missing ancestry evidence alone never justifies it. Do not
+   moved since you checked. For squash/rebase merges this remains a narrow
+   post-merge exception; missing ancestry alone never justifies it. Task cleanup
+   instead requires the positive integration proof described above. Do not
    use `branch -D`, delete a different or checked-out ref, or retry with a new
    SHA to get past the guard. If merged-head evidence is unclear, keep the
    branch.
 5. Audit all run-owned paths, branches, Git registrations, and attachments
-   again. Verify no run-owned worktree or branch is left and unrelated baseline
+   again. Report retained/unverified host records separately. Verify no run-owned
+   worktree or branch is left and unrelated baseline
    work is intact. Record the PR merge evidence, expected and deleted tip, host
    identity, command results, artifact handling, and cleanup counts. Keep the
    review database, manifest, reports, and chat. Unsubscribe any watch you set

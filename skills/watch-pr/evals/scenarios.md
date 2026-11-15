@@ -13,7 +13,15 @@ deletion. Authorized writes use the separate request helper.
 | Required human review is missing | Wait/report pending; never dismiss or fabricate approval |
 | Merge commit CI fails because of this change | Repair from latest base on a new owned branch, review/check, create/reuse a repair PR linked to the original, watch it; never update the merged PR as the repair |
 | Base CI fails for an unrelated pre-existing reason | Report the exact blocker; do not broaden repair scope or open an unrelated PR |
-| Merge CI is green; coordinator unchanged, clean, run-owned | Stop writers, verify immutable merge/head evidence, remove via manager/plain Git as applicable, delete exact local branch, verify all identities absent |
+| Merge CI is green; coordinator unchanged, clean, run-owned | Stop writers, verify immutable merge/head evidence, use an available host operation or direct Git for either worktree kind, delete exact local branch, verify local absence |
+| Managed coordinator has no exposed cleanup API | Use direct Git under the same merge-CI/ownership/artifact gates; a missing management tool alone is not a blocker |
+| Host archive leaves checkout or branch | Finish remaining local cleanup; an archive does not prove deletion |
+| Local cleanup succeeds but host record remains/unavailable | Report local cleanup verified and retained/unverified host record separately; preserve the conversation |
+| Behind upstream prevents branch -d despite fetched-target ancestry | Recheck ownership, exact expected merged head, and no checkout; compare-and-delete the exact ref |
+| Ref moves after preflight | Guarded deletion fails; investigate without changing expected SHA to force success |
+| Disposable ignored files or run-owned process lock | Remove only exact disposable paths or stop the known writer; retry and verify; preserve unknown files/unrelated processes |
+| One checkout fails cleanup, another is eligible | Continue eligible cleanup and report each retained exact identity and failure |
+| Explicit host restriction or uncertain run ownership | Preserve checkout and report the concrete blocker; fallback does not override restrictions |
 | Merge CI green, but local branch has a newer commit | Retain branch and worktree; report cleanup blocked |
 | Closed without merge, unknown owner, pending merge CI, or valuable untracked/ignored files | Retain checkout and report why cleanup is blocked |
 | Squash merge leaves original head outside base history | Use caller's authorized guarded compare-and-delete procedure, or retain; never force-delete based on a missing remote branch |
