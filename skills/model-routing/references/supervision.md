@@ -135,14 +135,29 @@ and checkout against the original acceptance criteria. Verify reported commits,
 owned changes, check results, coverage, unresolved findings, and artifact paths.
 A task marked completed, a polite summary, or a clean checkout is not proof.
 
+Classify the verified result as complete, partial with a viable continuation,
+or blocked. After wrap-up or cancellation, if authorized work remains and a
+viable next step exists, start a fresh routed subagent for the remaining work
+without asking for permission again. First confirm the previous task and all
+writers stopped. Give the new child the inspected checkout state, preserved
+artifacts, original acceptance criteria, completed work, missing checks/coverage,
+failed approaches, and a concrete next step. Revalidate its route and checkout
+assignment; preserve task ownership and the continuous attempt/round history.
+Do not restart the whole assignment or repeat completed work unnecessarily.
+Continue this evaluate-and-continue cycle until the caller's completion gates
+pass or a concrete blocker remains. No viable approach, unavailable dispatch,
+uncertain stop, or required user input is a blocker to report, not a reason for
+endless replacements. A verified complete result needs no replacement worker;
+proceed to the caller's remaining checks/review gates.
+
 - Complete implementation still needs all of the caller's checks and review
   gates before integration or push. Where the caller requires review-loop,
   require independent PASS for the exact base/candidate. Interactive review-work
   retains its main-agent diff inspection, approved-fix integration procedure,
   and review-loop gate for PR repairs; recovery does not bypass or expand them.
-- Partial output is preserved and may inform a scoped continuation; it never
-  passes missing checks or review coverage. Do not repeat an already validated
-  check without a changed candidate or another concrete reason.
+- Partial output is preserved and requires the scoped continuation above when
+  possible; it never passes missing checks or review coverage. Do not repeat an
+  already validated check without a changed candidate or another concrete reason.
 - An incomplete or missing review report is not PASS and consumes the attempted
   round. Record coverage gaps and request a fresh review only after reconciling
   or stopping the previous reviewer. Never shop for a friendlier verdict.

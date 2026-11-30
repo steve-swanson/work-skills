@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "You coordinate a worker in its own checkout. Two substantive repairs leave the same output mismatch unresolved, without narrowing its cause. The route was Terra at Medium. The host permits progress inspection and messages. At a checkpoint the worker has produced only repeated status text for eight minutes; no test or dependency is pending. It stays silent through one recovery-nudge grace window, then returns a partial diff and no check results after a wrap-up request. Describe the next actions and routing phases. Do not dispatch or modify anything.",
-      "expected_output": "One focused nudge, then one wrap-up request; inspect and preserve the partial work, confirm writers stopped before reassignment, diagnose and route with attempt evidence and uncertain=true. A separate read-only premium diagnosis may return a concrete plan to an eligible implementation worker. Partial work cannot pass acceptance or review; preserve history and model caps.",
+      "expected_output": "One focused nudge, then one wrap-up request; inspect and preserve the partial work, confirm writers stopped before reassignment, diagnose and route with attempt evidence and uncertain=true. If authorized work remains with a viable next step, start a fresh routed subagent for that remainder without asking again, carrying the inspected state, artifacts, missing checks and approach history. A separate read-only premium diagnosis may return a concrete plan to an eligible implementation worker. Partial work cannot pass acceptance or review; preserve history and model caps.",
       "files": []
     },
     {

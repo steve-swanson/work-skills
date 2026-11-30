@@ -16,8 +16,9 @@ Six agent skills for planning, implementation, review, and PR validation:
 The usual flow is **plan → execute → review-loop → PR → watch-pr**.
 Interactive review-work remains available for user-directed reviews.
 
-Release **1.6.0** adds shared coordinator guidance for stalled-agent recovery and
-task-level escalation. All six skills carry `metadata.version`; review-work's
+Release **1.6.1** adds shared coordinator guidance for stalled-agent recovery and
+task-level escalation, including automatic continuation of verified partial work.
+All six skills carry `metadata.version`; review-work's
 runtime version matches the suite release. plan-work's behavior is unchanged.
 
 ### Some skills call others
@@ -115,7 +116,9 @@ Execution, review, and PR-repair coordinators use the shared
 available progress, give a stalled child one focused nudge, then request wrap-up
 if it remains stuck. Replacement requires confirming the old task and writers
 stopped. Partial output is preserved and checked against the same acceptance and
-review gates as ordinary results.
+review gates as ordinary results. If authorized work remains with a viable next
+step, the coordinator starts a fresh routed subagent for the remainder without
+asking again; it carries forward inspected work, missing checks, and history.
 
 After two substantive repairs leave the same failure unresolved without useful
 progress, the coordinator diagnoses the obstacle and reconsiders model/effort

@@ -2,7 +2,7 @@
 name: model-routing
 description: Choose and validate task models and reasoning effort using Jev or explicit main-agent fallback. Shared by execute-work, review-work, review-loop, and watch-pr; includes coordinator guidance for stalled-agent recovery and evidence-based task escalation.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Model Routing

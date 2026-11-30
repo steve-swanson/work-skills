@@ -2,7 +2,7 @@
 name: watch-pr
 description: Watch a published PR through CI and review, send valid failures back for fixes, and push updates until ready. Also use explicitly after merge to verify merge-commit CI, create a repair PR if needed, and safely clean up the original run's checkout.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Watch PR

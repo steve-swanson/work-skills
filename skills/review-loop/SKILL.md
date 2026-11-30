@@ -2,7 +2,7 @@
 name: review-loop
 description: Review a small committed change with one independent reviewer, return Conventional Comments to its worker, and recheck fixes with a three-round soft cap, continuing while repairs make progress. Use standalone or as execute-work's pre-integration gate and watch-pr's repair gate.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Review Loop

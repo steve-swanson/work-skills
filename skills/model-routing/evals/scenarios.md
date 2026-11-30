@@ -9,6 +9,8 @@ instruction-level evidence, not live stall detection or host integration tests.
 
 | Scenario | Expected behavior |
 | --- | --- |
+| Wrap-up returns a partial fix with a viable authorized next step | Inspect actual output and stop old writers, then start a fresh routed subagent for the remaining work without asking again; preserve artifacts, ownership, acceptance criteria, and history |
+| Wrap-up returns a verified complete fix | Do not spawn a redundant replacement; proceed through the caller's checks/review gates |
 | Two repairs repeat the same failure without narrowing it | Diagnose before a third repair; pass sanitized attempt evidence to Jev/main judgment, preserve caps and history |
 | Reasoning needs a premium model but implementation is capped | Use a separate read-only planning diagnosis; return a concrete plan to an eligible implementation worker |
 | Quiet worker is demonstrably stalled at a permitted checkpoint | One recovery nudge, inspect after grace, one wrap-up request; cancel only if still stalled and confirm old writers stopped before replacement |

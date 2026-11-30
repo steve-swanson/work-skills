@@ -2,7 +2,7 @@
 name: execute-work
 description: Use when the user asks to execute an approved implementation plan or defined coding work with subagents, isolated Git worktrees, and fast-forward integration, including requests to use the execute-work skill.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Execute Work

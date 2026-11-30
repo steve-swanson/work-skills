@@ -2,7 +2,7 @@
 name: review-work
 description: Use when the user asks for an adversarial code review of a branch or codebase, interactive triage of Conventional Comments, or coordinated subagent fixes collected in one pull request. Also use when the user asks to delete or clean up review-work page chats.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Review Work
