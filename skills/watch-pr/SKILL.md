@@ -1,6 +1,8 @@
 ---
 name: watch-pr
 description: Watch a published PR through CI and review, send valid failures back for fixes, and push updates until ready. Also use explicitly after merge to verify merge-commit CI, create a repair PR if needed, and safely clean up the original run's checkout.
+metadata:
+  version: "1.6.0"
 ---
 
 # Watch PR
@@ -48,6 +50,14 @@ Read [monitoring.md](references/monitoring.md) for host behavior and the portabl
 helper. Its status is evidence for the agent, not an unconditional approval.
 
 ## 2. Repair an open PR
+
+Read model-routing's `references/supervision.md` before delegating or waiting
+for repair/review children. Apply its progress contract, host-permitted nudge and
+wrap-up, confirmed stop before replacement, and acceptance checks for partial
+output. Reconsider reasoning/model/effort after two substantive ineffective
+repairs, retaining scope, frontend choice, and findings/round history. This
+supervises child work, not CI: a pending CI run or required review is not a stuck
+worker. Keep the single PR watcher and all host wake/polling restrictions.
 
 1. Verify each actionable finding against current code, including older findings
    still unresolved. Do not blindly apply bot suggestions or ignore an issue

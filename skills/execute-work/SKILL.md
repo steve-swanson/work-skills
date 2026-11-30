@@ -1,6 +1,8 @@
 ---
 name: execute-work
 description: Use when the user asks to execute an approved implementation plan or defined coding work with subagents, isolated Git worktrees, and fast-forward integration, including requests to use the execute-work skill.
+metadata:
+  version: "1.6.0"
 ---
 
 # Execute Work
@@ -89,6 +91,18 @@ inventory immediately. The coordinator alone integrates and removes worktrees.
 Subagents must not recursively invoke this orchestration skill or push their
 branches. Use explicit working directories or `git -C`; agents may share a default directory. If delegation is unavailable,
 report that limitation instead of silently substituting solo execution.
+
+### Supervise workers and recover stalled tasks
+
+Before dispatch, read model-routing's `references/supervision.md`. Include its
+progress/blocker/final-report contract in every child brief, record checkpoints
+in the existing task checklist, and use only host-permitted progress events and
+waits. Nudge a demonstrably stalled active child, then request wrap-up; confirm
+it and its writers stopped before any replacement. Preserve partial work and
+evaluate it against acceptance criteria before invoking review-loop. Follow the
+shared two-attempt diagnosis and re-routing rule for ineffective repairs; retain
+the frontend choice, ownership, and continuous attempt history. Disclose hosts
+that cannot support proactive inspection or nudges. No extra supervisor/service.
 
 ## 3. Review completed tasks
 

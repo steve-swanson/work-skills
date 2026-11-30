@@ -1,6 +1,8 @@
 ---
 name: review-work
 description: Use when the user asks for an adversarial code review of a branch or codebase, interactive triage of Conventional Comments, or coordinated subagent fixes collected in one pull request. Also use when the user asks to delete or clean up review-work page chats.
+metadata:
+  version: "1.6.0"
 ---
 
 # Review Work
@@ -128,6 +130,15 @@ why. Partition known mixed-family work. Jev or validated main judgment selects
 model and effort within that family. Preserve model-routing's security floors
 and effort caps. Revalidate before dispatch; reconcile uncertain launches before
 replacement. Blocking findings are not provider unavailability.
+
+Read model-routing's `references/supervision.md` before dispatch/waiting and
+apply its progress contract and bounded recovery to reviewer/fixer helpers.
+Inspect and nudge only through host-permitted mechanisms; a waiting page submit
+is not a stalled child. Preserve partial output, coverage gaps, approved scope,
+declined findings, and attempt history. Verify acceptance after recovery; do not
+mark missing review coverage complete or partial fixes ready. For repeated
+ineffective approved fixes, diagnose and re-route under the shared two-attempt
+rule. See [orchestration.md](references/orchestration.md) for task records.
 
 Inline review is allowed only when this chat actually satisfies the validated
 route. Otherwise delegate that review at its exact route; do not ask the user to

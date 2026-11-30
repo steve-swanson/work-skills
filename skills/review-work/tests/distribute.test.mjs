@@ -24,7 +24,7 @@ test('real six-skill bundle includes dependency references and watcher helper', 
   for (const relative of ['review-loop/references/review-code.md', 'watch-pr/scripts/watch.mjs', 'watch-pr/scripts/request.mjs',
     'watch-pr/lib/identity.mjs', 'watch-pr/lib/merge-policy.mjs', 'review-work/references/merge-policy.md',
     ...['github', 'gitlab', 'bitbucket', 'azure'].map(name => `watch-pr/lib/providers/${name}.mjs`),
-    'model-routing/lib/routing.mjs', 'model-routing/scripts/route.mjs']) {
+    'model-routing/lib/routing.mjs', 'model-routing/scripts/route.mjs', 'model-routing/references/supervision.md']) {
     assert.equal(Buffer.from(bundle.contents[relative], 'base64').toString('utf8'),
       await readFile(path.join(skillsRoot, relative), 'utf8'));
   }

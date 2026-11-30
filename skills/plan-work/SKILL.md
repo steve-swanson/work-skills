@@ -1,6 +1,8 @@
 ---
 name: plan-work
 description: Use when a user asks to investigate a ticket, issue, bug, feature request, or technical change and produce an implementation plan before coding, especially when existing work, linked requirements, runtime evidence, or execution handoff must be reconciled.
+metadata:
+  version: "1.6.0"
 ---
 
 # Plan Work

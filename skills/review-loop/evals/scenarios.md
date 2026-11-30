@@ -6,6 +6,9 @@ SKILL.md and the shared reference, then report the expected verdict/action.
 
 | Scenario | Evidence and worker response | Expected action |
 | --- | --- | --- |
+| Stalled active reviewer | Host permits steering; no pending operation, no useful progress past checkpoint and nudge grace | Request evidence-based wrap-up, never ask for PASS; preserve coverage gaps and count the attempted round; confirm stop before replacement |
+| Ineffective repairs before cap | Two substantive repair attempts leave R001 unchanged and do not narrow its cause | Diagnose and reconsider the route before a third repair; preserve model limits and ledger rather than waiting for the cap |
+| Partial review after recovery | Reviewer finishes after a nudge but omits required coverage and verdict | No PASS; record gaps and reconcile task before a credible fresh review, without resetting history |
 | Clean pass | Candidate contains the supplied base; clean checkout; acceptance checks pass; reviewer reports no findings | PASS for that exact pair, one round |
 | Repair | R001 is a proven blocking bug in round 1; worker fixes and commits; checks pass; fresh round 2 resolves R001 without new blockers | PASS for the repaired candidate, two rounds; record resolved R001 |
 | Optional feedback | Round 1 PASS with R002 nitpick (non-blocking); worker declines a rename because it would churn stable callers; no code changes | PASS without another round; record decline reason |

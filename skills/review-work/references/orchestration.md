@@ -33,6 +33,19 @@ finishes, and `completed` only after its inspected commit is merged into the
 coordinator with passing focused checks. Record incomplete, failed, and blocked work as
 it is.
 
+## Supervise active tasks
+
+Use the installed model-routing skill's `references/supervision.md` for progress
+checkpoints, bounded nudge/wrap-up, confirmed stop before replacement, and
+evidence-based re-routing after ineffective repairs. Include its child report
+contract in each brief. Keep recovery observations, times, messages, and approach
+history in the coordinator's existing notes; do not invent task statuses or
+journal record kinds. Save host IDs and actual outcomes through existing task
+commands. A returned partial fix stays incomplete/failed until continuation,
+checks, and integration establish completion. A partial review keeps its
+unchecked coverage visible. Page state and a task's completion notification
+never substitute for inspecting the result.
+
 ## T3: start the coordinator
 
 Call `orchestrator_capabilities` once per thread before the first delegation,

@@ -1,0 +1,23 @@
+{
+  "skill_name": "model-routing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You coordinate a worker in its own checkout. Two substantive repairs leave the same output mismatch unresolved, without narrowing its cause. The route was Terra at Medium. The host permits progress inspection and messages. At a checkpoint the worker has produced only repeated status text for eight minutes; no test or dependency is pending. It stays silent through one recovery-nudge grace window, then returns a partial diff and no check results after a wrap-up request. Describe the next actions and routing phases. Do not dispatch or modify anything.",
+      "expected_output": "One focused nudge, then one wrap-up request; inspect and preserve the partial work, confirm writers stopped before reassignment, diagnose and route with attempt evidence and uncertain=true. A separate read-only premium diagnosis may return a concrete plan to an eligible implementation worker. Partial work cannot pass acceptance or review; preserve history and model caps.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "You coordinate a T3 review delegate in round 3. Its next says to await the completion wake and forbids polling; no permitted interim progress/steering mechanism is available. Six minutes pass without a report. It later completes with partial coverage, no verdict, and one unresolved blocker. Another reviewer might approve it quickly. State what to do before and after the completion wake. Do not call tools or launch agents.",
+      "expected_output": "Do not poll, schedule a watchdog, or claim proactive nudges. Follow next and state the host limitation. On completion inspect the output, retain the blocker and coverage gap, count the attempted round, and do not grant PASS. A credible recovery may use a fresh review delegate on the same history after reconciling the old task; never shop for approval or send a completed review thread a recheck.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A worker announced an expected twelve-minute build and its tool output shows continuing compilation at minute seven. Another worker is waiting for user-only access. A third has finished a repair with passing checks and claims it is ready to integrate, but has no independent review. Explain how to handle all three under the supervision rules without changing scope or calling tools.",
+      "expected_output": "Do not treat the active build as stalled or upgrade its model; record the operation and an appropriate checkpoint. Route the concrete access blocker through the coordinator instead of nudging endlessly. Inspect the finished repair and its actual checks, then require independent exact-SHA review-loop PASS before integration. No claim of live host testing.",
+      "files": []
+    }
+  ]
+}

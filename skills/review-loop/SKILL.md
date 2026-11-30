@@ -1,6 +1,8 @@
 ---
 name: review-loop
 description: Review a small committed change with one independent reviewer, return Conventional Comments to its worker, and recheck fixes with a three-round soft cap, continuing while repairs make progress. Use standalone or as execute-work's pre-integration gate and watch-pr's repair gate.
+metadata:
+  version: "1.6.0"
 ---
 
 # Review Loop
@@ -52,6 +54,13 @@ be reconciled or confirmed stopped before a replacement starts. Findings never
 trigger provider fallback. These events never reset the round count or ledger.
 In T3, every round is a new review delegate, not a thread send.
 
+Read model-routing's `references/supervision.md` before dispatch/waiting. Apply
+its progress contract and bounded nudge/wrap-up recovery to active reviewers and
+fixers using only host-permitted events, inspection, and messages. A nudge may
+request evidence and a complete report, never a PASS or reduced coverage. Confirm
+the old task and writers stopped before replacement. Preserve partial reports,
+coverage gaps, findings, and rounds; evaluate recovered results by the same gates.
+
 Give the reviewer the full task brief, SHAs, check evidence, shared reference,
 and ledger. Round 1 reviews the scoped diff and affected contracts. Later rounds
 focus on changed code and open findings, retaining access to the complete diff.
@@ -73,6 +82,11 @@ finding resolved or still open. Do not reopen declined nits as requirements.
 ### Diagnose failures and continue while progressing
 
 After each failed review, compare its causes and evidence with prior rounds.
+After two substantive repair attempts leave the same cause unresolved without
+meaningful progress, apply supervision's diagnosis and re-routing procedure
+before another repair. Do not wait for the soft cap to reconsider an ineffective
+approach. A separate read-only diagnosis may improve the plan; it cannot replace
+the independent review or waive implementation model/effort limits.
 At round 3 and before each subsequent round, record why another attempt can
 move the work toward resolution; do not ask the user merely because of the count.
 

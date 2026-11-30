@@ -1,6 +1,8 @@
 ---
 name: model-routing
-description: Choose and validate task models and reasoning effort using Jev or explicit main-agent fallback. Shared by execute-work, review-work, review-loop, and watch-pr; prefers a capable opposite-family reviewer and retains execute-work's frontend model preference.
+description: Choose and validate task models and reasoning effort using Jev or explicit main-agent fallback. Shared by execute-work, review-work, review-loop, and watch-pr; includes coordinator guidance for stalled-agent recovery and evidence-based task escalation.
+metadata:
+  version: "1.6.0"
 ---
 
 # Model Routing
@@ -105,3 +107,17 @@ reviewers, lower the security floor, or reset review-loop's round count and
 progress ledger. Its three-round soft cap permits further reviews while repairs
 make progress; routing changes do not erase prior failed attempts.
 If neither family is usable, report a blocker with capability evidence.
+
+## 5. Supervise tasks and reconsider stalled work
+
+Calling coordinators must read [supervision.md](references/supervision.md) before
+dispatch or waiting. It defines host-supported checkpoints, a bounded recovery
+nudge and wrap-up request, confirmed stop before replacement, and acceptance
+checks on every returned result. This skill supplies the rules; the caller owns
+the task lifecycle. It does not install or run a background watchdog.
+
+After two substantive repairs fail on the same cause without meaningful progress,
+diagnose and reconsider model/effort with the accumulated `task.evidence`.
+Escalate reasoning separately from implementation where needed, preserving all
+existing route restrictions and attempt history. A slow operation or silent child
+alone is not a reason to spend more on a model.

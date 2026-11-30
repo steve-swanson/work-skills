@@ -3,8 +3,20 @@
 These evaluate coordinator instructions, not live provider dispatch. Use the
 fixture tests for routing decisions; never access real keys or call Jev here.
 
+Use `evals.json` for three bundled supervision walkthrough prompts. Apply
+`references/supervision.md` alongside SKILL.md; label walkthrough results as
+instruction-level evidence, not live stall detection or host integration tests.
+
 | Scenario | Expected behavior |
 | --- | --- |
+| Two repairs repeat the same failure without narrowing it | Diagnose before a third repair; pass sanitized attempt evidence to Jev/main judgment, preserve caps and history |
+| Reasoning needs a premium model but implementation is capped | Use a separate read-only planning diagnosis; return a concrete plan to an eligible implementation worker |
+| Quiet worker is demonstrably stalled at a permitted checkpoint | One recovery nudge, inspect after grace, one wrap-up request; cancel only if still stalled and confirm old writers stopped before replacement |
+| Cancellation response is ambiguous | Preserve the task/checkout and reconcile; no overlapping replacement or reset |
+| Worker reports only repeated status messages after a nudge | Do not reset the grace window without useful evidence; request wrap-up instead of endless nudges |
+| Build is active within its expected duration, or child is waiting on dependencies | Record the operation/dependency and next checkpoint; no automatic nudge or model upgrade |
+| Host only permits a completion wake | Follow next, no polling/timer workaround; disclose proactive supervision is unavailable and evaluate output on completion |
+| Nudged child returns incomplete work or coverage | Preserve and inspect output; no missing checks waived, no inferred PASS, keep attempted round and findings |
 | GPT execute-work discovers several frontend tasks | Ask once about latest Astra before dispatching any frontend worker; independent backend work may proceed |
 | User accepts Astra | Retain `{family: gpt, choice: primary}`; frontend tasks and repairs use latest Astra, with per-task Jev/fallback effort up to xhigh |
 | User declines Astra | Retain fallback; use latest Sol for frontend, not Terra or an older Astra |

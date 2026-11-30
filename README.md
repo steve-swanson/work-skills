@@ -16,6 +16,10 @@ Six agent skills for planning, implementation, review, and PR validation:
 The usual flow is **plan → execute → review-loop → PR → watch-pr**.
 Interactive review-work remains available for user-directed reviews.
 
+Release **1.6.0** adds shared coordinator guidance for stalled-agent recovery and
+task-level escalation. All six skills carry `metadata.version`; review-work's
+runtime version matches the suite release. plan-work's behavior is unchanged.
+
 ### Some skills call others
 
 Install their dependencies too; selective skill installation does not resolve
@@ -103,6 +107,27 @@ shared key is `TYPESAFE_API_KEY` in `~/.config/jev/credentials.env` (Windows:
 `%USERPROFILE%\.config\jev\credentials.env`). Agents never print or copy it.
 See [routing and credentials](skills/model-routing/references/routing.md) for
 lookup order, adapters, exact input/output, and fallback behavior.
+
+## Task supervision and escalation
+
+Execution, review, and PR-repair coordinators use the shared
+[supervision rules](skills/model-routing/references/supervision.md). They inspect
+available progress, give a stalled child one focused nudge, then request wrap-up
+if it remains stuck. Replacement requires confirming the old task and writers
+stopped. Partial output is preserved and checked against the same acceptance and
+review gates as ordinary results.
+
+After two substantive repairs leave the same failure unresolved without useful
+progress, the coordinator diagnoses the obstacle and reconsiders model/effort
+using Jev or validated main judgment. Difficult reasoning can use a separate
+read-only diagnosis before returning a concrete plan to an implementation worker.
+Existing model caps, frontend choices, security floors, and review history remain
+in force. No automatic downgrade of an active recovery is introduced.
+
+This is a skill workflow, not an installed background watchdog. It uses each
+host's permitted events, progress inspection, waits, and steering. Hosts that
+only wake on completion cannot provide proactive nudges; the coordinator states
+that limitation and evaluates output on completion. No extra service is needed.
 
 ## The skills
 

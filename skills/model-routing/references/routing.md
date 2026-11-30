@@ -143,6 +143,11 @@ non-review reasoning tasks; they never satisfy the review model floor.
 
 ## Route by task phase
 
+For stalled workers or repeated ineffective repairs, the coordinator follows
+[supervision.md](supervision.md). Put sanitized recovery history in the existing
+`task.evidence`; no new routing API or background watchdog is required. A fresh
+route does not reset attempt/round history or change any eligibility rule below.
+
 Route each phase separately. The finding's severity and the reviewer's model
 are not the implementation route. Reuse a sufficient fix idea; main fills small
 plan gaps. Use Astra or Opus for further planning when hard decisions remain,
